@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - 10,000+ Browser Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Previous CSS remains the same, adding new styles for enhanced features */
+        
+        .stats-bar {
+            background: var(--dark);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            margin: 0 1rem;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--warning);
+        }
+        
+        .filter-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .game-counter {
+            color: var(--dark);
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary);
+        }
+        
+        /* Enhanced game grid for more games */
+        .extended-games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and Hero sections remain the same as previous code -->
+    
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">10,000+</div>
+            <div>Games Available</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div>Game Categories</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">0</div>
+            <div>Downloads Required</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div>Free Access</div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Enhanced Categories Section -->
+        <section>
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="categories">
+                <!-- Previous 4 categories plus new ones -->
+                <div class="category-card" data-category="puzzle">
+                    <div class="category-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Puzzle & Logic</h3>
+                        <p>1,250 games</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="action">
+                    <div class="category-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Action</h3>
+                        <p>2,340 games</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="strategy">
+                    <div class="category-icon">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Strategy</h3>
+                        <p>980 games</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="racing">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Racing</h3>
+                        <p>750 games</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="adventure">
+                    <div class="category-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Adventure</h3>
+                        <p>1,560 games</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="sports">
+                    <div class="category-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Sports</h3>
+                        <p>890 games</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <h3>Filter Games:</h3>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All Games</button>
+                <button class="filter-btn" data-filter="popular">Most Popular</button>
+                <button class="filter-btn" data-filter="new">New Releases</button>
+                <button class="filter-btn" data-filter="multiplayer">Multiplayer</button>
+                <button class="filter-btn" data-filter="html5">HTML5 Games</button>
+            </div>
+        </div>
+
+        <!-- Enhanced Games Grid -->
+        <section>
+            <h2 class="section-title">Browser Games Collection</h2>
+            <div class="game-counter">Showing <span id="game-count">8</span> of 10,000+ games</div>
+            <div class="extended-games-grid" id="games-container">
+                <!-- Games will be loaded here by JavaScript -->
+            </div>
+            <div class="loading" id="loading-message">
+                <i class="fas fa-spinner fa-spin"></i> Loading more games...
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer remains the same -->
+
+    <script>
+        // Enhanced game database
+        const gameDatabase = [
+            {
+                id: 1,
+                title: "Space Adventure",
+                category: "action",
+                popularity: 95,
+                type: "html5",
+                players: "single",
+                thumbnail: "https://images.unsplash.com/photo-1553481187-be93c21490a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Navigate through asteroid fields in this space shooter"
+            },
+            {
+                id: 2,
+                title: "Jungle Quest",
+                category: "adventure",
+                popularity: 88,
+                type: "html5",
+                players: "single",
+                thumbnail: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Explore ancient temples and solve puzzles"
+            },
+            {
+                id: 3,
+                title: "Soccer Challenge",
+                category: "sports",
+                popularity: 92,
+                type: "html5",
+                players: "multiplayer",
+                thumbnail: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Score amazing goals in this soccer game"
+            },
+            {
+                id: 4,
+                title: "Bubble Pop",
+                category: "puzzle",
+                popularity: 85,
+                type: "html5",
+                players: "single",
+                thumbnail: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Match and pop colorful bubbles"
+            },
+            {
+                id: 5,
+                title: "Car Racing Pro",
+                category: "racing",
+                popularity: 90,
+                type: "html5",
+                players: "multiplayer",
+                thumbnail: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "High-speed racing with realistic physics"
+            },
+            {
+                id: 6,
+                title: "Chess Master",
+                category: "strategy",
+                popularity: 87,
+                type: "html5",
+                players: "multiplayer",
+                thumbnail: "https://images.unsplash.com/photo-1586165368501-56c5c44bf5e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Classic chess with online multiplayer"
+            },
+            {
+                id: 7,
+                title: "Basketball Stars",
+                category: "sports",
+                popularity: 84,
+                type: "html5",
+                players: "multiplayer",
+                thumbnail: "https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Street basketball with trick shots"
+            },
+            {
+                id: 8,
+                title: "Word Connect",
+                category: "puzzle",
+                popularity: 89,
+                type: "html5",
+                players: "single",
+                thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                description: "Connect letters to form words in this puzzle game"
+            }
+            // More games can be added here...
+        ];
+
+        // Initialize the page with games
+        document.addEventListener('DOMContentLoaded', function() {
+            displayGames(gameDatabase);
+            setupFilters();
+            setupCategoryNavigation();
+        });
+
+        function displayGames(games) {
+            const container = document.getElementById('games-container');
+            const gameCount = document.getElementById('game-count');
+            
+            container.innerHTML = '';
+            
+            games.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-thumbnail" style="background-image: url('${game.thumbnail}')"></div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <div class="game-meta">
+                            <span class="game-category">${game.category}</span>
+                            <span class="game-popularity">${game.popularity}%</span>
+                        </div>
+                        <p class="game-description">${game.description}</p>
+                        <a href="#" class="play-button" data-game="${game.id}">Play Now</a>
+                    </div>
+                `;
+                container.appendChild(gameCard);
+            });
+            
+            gameCount.textContent = games.length;
+            
+            // Add event listeners to new play buttons
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const gameId = this.getAttribute('data-game');
+                    const game = games.find(g => g.id == gameId);
+                    alert(`Loading: ${game.title}\n\nThis is a simulation. In a real implementation, this would load the actual HTML5 game.`);
+                });
+            });
+        }
+
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    let filteredGames = [...gameDatabase];
+                    
+                    switch(filter) {
+                        case 'popular':
+                            filteredGames = filteredGames.sort((a, b) => b.popularity - a.popularity);
+                            break;
+                        case 'new':
+                            // Simulate new games by reversing array
+                            filteredGames = filteredGames.reverse();
+                            break;
+                        case 'multiplayer':
+                            filteredGames = filteredGames.filter(game => game.players === 'multiplayer');
+                            break;
+                        case 'html5':
+                            filteredGames = filteredGames.filter(game => game.type === 'html5');
+                            break;
+                        // 'all' shows all games
+                    }
+                    
+                    displayGames(filteredGames);
+                });
+            });
+        }
+
+        function setupCategoryNavigation() {
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    const categoryGames = gameDatabase.filter(game => game.category === category);
+                    
+                    if (categoryGames.length > 0) {
+                        displayGames(categoryGames);
+                        // Scroll to games section
+                        document.querySelector('.extended-games-grid').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        alert(`No games found in ${category} category. This is a simulation - in a real site, this would show actual games.`);
+                    }
+                });
+            });
+        }
+
+        // Simulate loading more games
+        document.getElementById('loading-message').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading 50 more games...';
+            
+            setTimeout(() => {
+                this.innerHTML = 'More games loaded! Scroll up to see them.';
+                // In a real implementation, this would load more games from a server
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
